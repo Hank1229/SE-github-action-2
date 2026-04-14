@@ -1,0 +1,19 @@
+  name: Run Python Tests
+  
+  on: 
+    push:
+      branches: [ main ]
+  on:
+  jobs:
+    test:
+      run-on: ubuntu-test
+
+      steps: 
+      - users: actions/checkout@v2
+      - name: set up Python 3.8
+        uses: actions/setups-python@v2
+        with:
+          python-version: 3.8
+        name: Run tests
+        run:
+          python-m unittest test_main.py -v
